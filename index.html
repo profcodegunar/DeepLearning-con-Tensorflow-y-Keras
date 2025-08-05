@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deep Learning con TensorFlow y Keras - Curso Completo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#5D5CDE',
+                        secondary: '#4338CA'
+                    }
+                }
+            },
+            darkMode: 'class'
+        }
+    </script>
+</head>
+<body class="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+    <!-- Header -->
+    <header class="bg-primary text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <h1 class="text-2xl md:text-3xl font-bold text-center">
+                Deep Learning con TensorFlow y Keras
+            </h1>
+            <nav class="mt-4">
+                <ul class="flex flex-wrap justify-center space-x-2 md:space-x-6 text-sm md:text-base">
+                    <li><a href="#teoria" class="hover:text-blue-200 transition-colors px-2 py-1 rounded">Teoría</a></li>
+                    <li><a href="#ejercicios" class="hover:text-blue-200 transition-colors px-2 py-1 rounded">Ejercicios</a></li>
+                    <li><a href="#practica" class="hover:text-blue-200 transition-colors px-2 py-1 rounded">Práctica</a></li>
+                    <li><a href="#evaluacion" class="hover:text-blue-200 transition-colors px-2 py-1 rounded">Evaluación</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8">
+        <!-- Sección de Teoría -->
+        <section id="teoria" class="mb-16">
+            <h2 class="text-3xl font-bold mb-8 text-primary">📚 Teoría</h2>
+            
+            <!-- Concepto de Deep Learning -->
+            <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 mb-8 shadow-lg">
+                <h3 class="text-2xl font-semibold mb-4 text-secondary">🧠 Concepto de Deep Learning</h3>
+                <div class="prose dark:prose-invert max-w-none">
+                    <p class="text-lg mb-4">
+                        <strong>Deep Learning</strong> es una subdisciplina del Machine Learning que utiliza redes neuronales artificiales con múltiples capas (profundas) para modelar y entender patrones complejos en los datos.
+                    </p>
+                    
+                    <div class="bg-blue-50 dark:bg-blue-900/30 border-l-4 border-blue-500 p-4 mb-4">
+                        <h4 class="font-semibold text-blue-800 dark:text-blue-200">Características principales:</h4>
+                        <ul class="list-disc list-inside mt-2 space-y-1">
+                            <li>Utiliza redes neuronales con múltiples capas ocultas (típicamente 3 o más)</li>
+                            <li>Aprende representaciones jerárquicas de los datos</li>
+                            <li>Extrae automáticamente características relevantes</li>
+                            <li>Requiere grandes cantidades de datos para entrenar</li>
+                        </ul>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6 mt-6">
+                        <div class="bg-green-50 dark:bg-green-900/30 p-4 rounded-lg">
+                            <h4 class="font-semibold text-green-800 dark:text-green-200 mb-2">Ventajas</h4>
+                            <ul class="text-sm space-y-1">
+                                <li>• Excelente precisión en tareas complejas</li>
+                                <li>• Extracción automática de características</li>
+                                <li>• Versatilidad en diferentes dominios</li>
+                                <li>• Capacidad de manejar datos no estructurados</li>
+                            </ul>
+                        </div>
+                        <div class="bg-yellow-50 dark:bg-yellow-900/30 p-4 rounded-lg">
+                            <h4 class="font-semibold text-yellow-800 dark:text-yellow-200 mb-2">Desafíos</h4>
+                            <ul class="text-sm space-y-1">
+                                <li>• Requiere grandes cantidades de datos</li>
+                                <li>• Alto costo computacional</li>
+                                <li>• Dificultad para interpretar resultados</li>
+                                <li>• Riesgo de sobreajuste</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TensorFlow y Keras -->
+            <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 mb-8 shadow-lg">
+                <h3 class="text-2xl font-semibold mb-4 text-secondary">🔧 TensorFlow y Keras</h3>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="text-xl font-semibold mb-3 text-orange-600 dark:text-orange-400">TensorFlow</h4>
+                        <p class="mb-3">
+                            TensorFlow es una plataforma de código abierto para machine learning desarrollada por Google. Proporciona un ecosistema completo de herramientas, bibliotecas y recursos comunitarios.
+                        </p>
+                        <div class="bg-orange-50 dark:bg-orange-900/30 p-3 rounded">
+                            <strong>Características:</strong>
+                            <ul class="list-disc list-inside mt-2 text-sm">
+                                <li>Computación distribuida</li>
+                                <li>Soporte para GPU y TPU</li>
+                                <li>APIs de alto y bajo nivel</li>
+                                <li>Deployment multiplataforma</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-xl font-semibold mb-3 text-purple-600 dark:text-purple-400">Keras</h4>
+                        <p class="mb-3">
+                            Keras es una API de alto nivel para redes neuronales, escrita en Python y que puede ejecutarse sobre TensorFlow. Está diseñada para permitir experimentación rápida.
+                        </p>
+                        <div class="bg-purple-50 dark:bg-purple-900/30 p-3 rounded">
+                            <strong>Ventajas:</strong>
+                            <ul class="list-disc list-inside mt-2 text-sm">
+                                <li>Sintaxis simple e intuitiva</li>
+                                <li>Desarrollo rápido de prototipos</li>
+                                <li>Amplia documentación</li>
+                                <li>Integración nativa con TensorFlow</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6">
+                    <h4 class="text-lg font-semibold mb-3">Ejemplo básico de instalación y uso:</h4>
+                    <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-x-auto"><code># Instalación
+pip install tensorflow
+
+# Importación básica
+import tensorflow as tf
+from tensorflow import keras
+from tensorflow.keras import layers
+
+# Verificar versión
+print(f"TensorFlow versión: {tf.__version__}")
+
+# Crear un modelo simple
+model = keras.Sequential([
+    layers.Dense(64, activation='relu', input_shape=(784,)),
+    layers.Dropout(0.2),
+    layers.Dense(10, activation='softmax')
+])
+</code></pre>
+                </div>
+            </div>
+
+            <!-- Tipos de redes neuronales -->
+            <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 mb-8 shadow-lg">
+                <h3 class="text-2xl font-semibold mb-4 text-secondary">🕸️ Tipos de Redes Neuronales y Funciones de Activación</h3>
+                
+                <div class="space-y-6">
+                    <div>
+                        <h4 class="text-xl font-semibold mb-3 text-indigo-600 dark:text-indigo-400">Tipos de Redes Neuronales</h4>
+                        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded-lg border">
+                                <h5 class="font-semibold text-blue-600 dark:text-blue-400">Perceptrón Multicapa (MLP)</h5>
+                                <p class="text-sm mt-2">Red feedforward completamente conectada. Ideal para clasificación y regresión básicas.</p>
+                                <span class="text-xs bg-blue-100 dark:bg-blue-800 px-2 py-1 rounded mt-2 inline-block">Uso: Datos tabulares</span>
+                            </div>
+                            
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded-lg border">
+                                <h5 class="font-semibold text-green-600 dark:text-green-400">CNN (Convolucional)</h5>
+                                <p class="text-sm mt-2">Especializada en procesamiento de imágenes y datos con estructura espacial.</p>
+                                <span class="text-xs bg-green-100 dark:bg-green-800 px-2 py-1 rounded mt-2 inline-block">Uso: Visión computacional</span>
+                            </div>
+                            
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded-lg border">
+                                <h5 class="font-semibold text-purple-600 dark:text-purple-400">RNN/LSTM</h5>
+                                <p class="text-sm mt-2">Para datos secuenciales con memoria temporal y dependencias a largo plazo.</p>
+                                <span class="text-xs bg-purple-100 dark:bg-purple-800 px-2 py-1 rounded mt-2 inline-block">Uso: Series temporales, NLP</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="text-xl font-semibold mb-3 text-indigo-600 dark:text-indigo-400">Funciones de Activación</h4>
+                        <div class="overflow-x-auto">
+                            <table class="w-full bg-white dark:bg-gray-700 rounded-lg overflow-hidden">
+                                <thead class="bg-gray-100 dark:bg-gray-600">
+                                    <tr>
+                                        <th class="px-4 py-2 text-left">Función</th>
+                                        <th class="px-4 py-2 text-left">Fórmula</th>
+                                        <th class="px-4 py-2 text-left">Uso típico</th>
+                                        <th class="px-4 py-2 text-left">Ventajas</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="text-sm">
+                                    <tr class="border-b dark:border-gray-600">
+                                        <td class="px-4 py-2 font-semibold text-blue-600 dark:text-blue-400">ReLU</td>
+                                        <td class="px-4 py-2 font-mono">max(0, x)</td>
+                                        <td class="px-4 py-2">Capas ocultas</td>
+                                        <td class="px-4 py-2">Rápida, evita gradiente evanescente</td>
+                                    </tr>
+                                    <tr class="border-b dark:border-gray-600">
+                                        <td class="px-4 py-2 font-semibold text-green-600 dark:text-green-400">Sigmoid</td>
+                                        <td class="px-4 py-2 font-mono">1/(1+e^(-x))</td>
+                                        <td class="px-4 py-2">Clasificación binaria</td>
+                                        <td class="px-4 py-2">Salida entre 0 y 1</td>
+                                    </tr>
+                                    <tr class="border-b dark:border-gray-600">
+                                        <td class="px-4 py-2 font-semibold text-purple-600 dark:text-purple-400">Softmax</td>
+                                        <td class="px-4 py-2 font-mono">e^xi/Σe^xj</td>
+                                        <td class="px-4 py-2">Clasificación multiclase</td>
+                                        <td class="px-4 py-2">Probabilidades que suman 1</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-2 font-semibold text-orange-600 dark:text-orange-400">Tanh</td>
+                                        <td class="px-4 py-2 font-mono">(e^x-e^(-x))/(e^x+e^(-x))</td>
+                                        <td class="px-4 py-2">Capas ocultas</td>
+                                        <td class="px-4 py-2">Salida entre -1 y 1</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Aplicaciones principales -->
+            <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 shadow-lg">
+                <h3 class="text-2xl font-semibold mb-4 text-secondary">🚀 Principales Aplicaciones de Deep Learning</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/30 dark:to-blue-800/30 p-4 rounded-lg">
+                        <h4 class="font-semibold text-blue-800 dark:text-blue-200 mb-2">🖼️ Visión Computacional</h4>
+                        <ul class="text-sm space-y-1">
+                            <li>• Reconocimiento de imágenes</li>
+                            <li>• Detección de objetos</li>
+                            <li>• Segmentación semántica</li>
+                            <li>• Reconocimiento facial</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-green-50 to-green-100 dark:from-green-900/30 dark:to-green-800/30 p-4 rounded-lg">
+                        <h4 class="font-semibold text-green-800 dark:text-green-200 mb-2">🗣️ Procesamiento de Lenguaje</h4>
+                        <ul class="text-sm space-y-1">
+                            <li>• Traducción automática</li>
+                            <li>• Análisis de sentimientos</li>
+                            <li>• Chatbots inteligentes</li>
+                            <li>• Generación de texto</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-900/30 dark:to-purple-800/30 p-4 rounded-lg">
+                        <h4 class="font-semibold text-purple-800 dark:text-purple-200 mb-2">🔊 Audio y Voz</h4>
+                        <ul class="text-sm space-y-1">
+                            <li>• Reconocimiento de voz</li>
+                            <li>• Síntesis de voz</li>
+                            <li>• Clasificación de música</li>
+                            <li>• Reducción de ruido</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Ejercicios -->
+        <section id="ejercicios" class="mb-16">
+            <h2 class="text-3xl font-bold mb-8 text-primary">💻 Ejercicios Guiados</h2>
+            
+            <div class="space-y-8">
+                <!-- Ejercicio 1 -->
+                <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 shadow-lg">
+                    <h3 class="text-xl font-semibold mb-4 text-secondary">Ejercicio 1: Creando tu primera red neuronal</h3>
+                    <p class="mb-4">Vamos a crear una red neuronal simple para clasificar dígitos escritos a mano.</p>
+                    
+                    <div class="mb-4">
+                        <h4 class="font-semibold mb-2">Código:</h4>
+                        <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-x-auto"><code>import tensorflow as tf
+from tensorflow import keras
+from tensorflow.keras import layers
+import numpy as np
+
+# Cargar y preparar los datos
+(x_train, y_train), (x_test, y_test) = keras.datasets.mnist.load_data()
+
+# Normalizar los datos (0-255 → 0-1)
+x_train = x_train.astype('float32') / 255.0
+x_test = x_test.astype('float32') / 255.0
+
+# Aplanar las imágenes (28x28 → 784)
+x_train = x_train.reshape(-1, 784)
+x_test = x_test.reshape(-1, 784)
+
+# Crear el modelo
+model = keras.Sequential([
+    layers.Dense(128, activation='relu', input_shape=(784,)),
+    layers.Dropout(0.2),
+    layers.Dense(10, activation='softmax')
+])
+
+# Compilar el modelo
+model.compile(optimizer='adam',
+              loss='sparse_categorical_crossentropy',
+              metrics=['accuracy'])
+
+# Entrenar el modelo
+history = model.fit(x_train, y_train,
+                    epochs=5,
+                    batch_size=32,
+                    validation_split=0.1,
+                    verbose=1)
+
+# Evaluar el modelo
+test_loss, test_accuracy = model.evaluate(x_test, y_test, verbose=0)
+print(f"Precisión en test: {test_accuracy:.4f}")
+</code></pre>
+                    </div>
+                    
+                    <button onclick="toggleSolution('sol1')" class="bg-primary text-white px-4 py-2 rounded hover:bg-secondary transition-colors">
+                        Ver Explicación
+                    </button>
+                    
+                    <div id="sol1" class="hidden mt-4 bg-blue-50 dark:bg-blue-900/30 p-4 rounded-lg">
+                        <h4 class="font-semibold text-blue-800 dark:text-blue-200 mb-2">Explicación paso a paso:</h4>
+                        <ol class="list-decimal list-inside space-y-2 text-sm">
+                            <li><strong>Carga de datos:</strong> MNIST contiene 70,000 imágenes de dígitos (0-9)</li>
+                            <li><strong>Normalización:</strong> Convertimos valores de píxeles de 0-255 a 0-1 para mejor convergencia</li>
+                            <li><strong>Reshape:</strong> Convertimos imágenes 2D (28x28) a vectores 1D (784)</li>
+                            <li><strong>Arquitectura:</strong> 
+                                <ul class="list-disc list-inside ml-4 mt-1">
+                                    <li>Capa densa: 128 neuronas con ReLU</li>
+                                    <li>Dropout: 20% para evitar sobreajuste</li>
+                                    <li>Salida: 10 neuronas con softmax (una por dígito)</li>
+                                </ul>
+                            </li>
+                            <li><strong>Compilación:</strong> Adam (optimizador), crossentropy (pérdida), accuracy (métrica)</li>
+                            <li><strong>Entrenamiento:</strong> 5 épocas con validación del 10%</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- Ejercicio 2 -->
+                <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 shadow-lg">
+                    <h3 class="text-xl font-semibold mb-4 text-secondary">Ejercicio 2: Red Convolucional para Imágenes</h3>
+                    <p class="mb-4">Mejoremos nuestro clasificador usando una CNN que mantiene la estructura espacial de las imágenes.</p>
+                    
+                    <div class="mb-4">
+                        <h4 class="font-semibold mb-2">Código:</h4>
+                        <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-x-auto"><code>import tensorflow as tf
+from tensorflow import keras
+from tensorflow.keras import layers
+
+# Cargar datos (manteniendo estructura 2D)
+(x_train, y_train), (x_test, y_test) = keras.datasets.mnist.load_data()
+
+# Normalizar y redimensionar para CNN
+x_train = x_train.astype('float32') / 255.0
+x_test = x_test.astype('float32') / 255.0
+
+# Agregar dimensión de canal (28x28 → 28x28x1)
+x_train = x_train.reshape(-1, 28, 28, 1)
+x_test = x_test.reshape(-1, 28, 28, 1)
+
+# Crear modelo CNN
+cnn_model = keras.Sequential([
+    # Primera capa convolucional
+    layers.Conv2D(32, (3, 3), activation='relu', input_shape=(28, 28, 1)),
+    layers.MaxPooling2D((2, 2)),
+    
+    # Segunda capa convolucional
+    layers.Conv2D(64, (3, 3), activation='relu'),
+    layers.MaxPooling2D((2, 2)),
+    
+    # Tercera capa convolucional
+    layers.Conv2D(64, (3, 3), activation='relu'),
+    
+    # Aplanar para capas densas
+    layers.Flatten(),
+    layers.Dense(64, activation='relu'),
+    layers.Dropout(0.2),
+    layers.Dense(10, activation='softmax')
+])
+
+# Compilar modelo
+cnn_model.compile(optimizer='adam',
+                  loss='sparse_categorical_crossentropy',
+                  metrics=['accuracy'])
+
+# Entrenar modelo
+history = cnn_model.fit(x_train, y_train,
+                        epochs=5,
+                        batch_size=32,
+                        validation_split=0.1,
+                        verbose=1)
+
+# Evaluar modelo
+test_loss, test_accuracy = cnn_model.evaluate(x_test, y_test, verbose=0)
+print(f"Precisión CNN: {test_accuracy:.4f}")
+</code></pre>
+                    </div>
+                    
+                    <button onclick="toggleSolution('sol2')" class="bg-primary text-white px-4 py-2 rounded hover:bg-secondary transition-colors">
+                        Ver Explicación
+                    </button>
+                    
+                    <div id="sol2" class="hidden mt-4 bg-green-50 dark:bg-green-900/30 p-4 rounded-lg">
+                        <h4 class="font-semibold text-green-800 dark:text-green-200 mb-2">Ventajas de la CNN:</h4>
+                        <ul class="list-disc list-inside space-y-2 text-sm">
+                            <li><strong>Preserva estructura espacial:</strong> No aplana la imagen inicialmente</li>
+                            <li><strong>Filtros convolucionales:</strong> Detectan patrones locales como bordes y formas</li>
+                            <li><strong>Pooling:</strong> Reduce dimensionalidad manteniendo información importante</li>
+                            <li><strong>Parámetros compartidos:</strong> Menos parámetros que una red densa equivalente</li>
+                            <li><strong>Invariancia traslacional:</strong> Detecta patrones independientemente de su posición</li>
+                            <li><strong>Mejor precisión:</strong> Típicamente 98-99% vs 97-98% de redes densas</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Ejercicio 3 -->
+                <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 shadow-lg">
+                    <h3 class="text-xl font-semibold mb-4 text-secondary">Ejercicio 3: Comparación de Funciones de Activación</h3>
+                    <p class="mb-4">Experimentemos con diferentes funciones de activación y observemos su impacto.</p>
+                    
+                    <div class="mb-4">
+                        <h4 class="font-semibold mb-2">Código:</h4>
+                        <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-x-auto"><code>import tensorflow as tf
+from tensorflow import keras
+from tensorflow.keras import layers
+
+# Función para crear y evaluar modelo con diferentes activaciones
+def test_activation(activation_name):
+    # Cargar datos
+    (x_train, y_train), (x_test, y_test) = keras.datasets.mnist.load_data()
+    x_train = x_train.astype('float32') / 255.0
+    x_test = x_test.astype('float32') / 255.0
+    x_train = x_train.reshape(-1, 784)
+    x_test = x_test.reshape(-1, 784)
+    
+    # Crear modelo
+    model = keras.Sequential([
+        layers.Dense(128, activation=activation_name, input_shape=(784,)),
+        layers.Dense(64, activation=activation_name),
+        layers.Dense(10, activation='softmax')  # Siempre softmax en salida
+    ])
+    
+    # Compilar
+    model.compile(optimizer='adam',
+                  loss='sparse_categorical_crossentropy',
+                  metrics=['accuracy'])
+    
+    # Entrenar
+    history = model.fit(x_train, y_train,
+                        epochs=3,
+                        batch_size=128,
+                        validation_split=0.1,
+                        verbose=0)
+    
+    # Evaluar
+    _, accuracy = model.evaluate(x_test, y_test, verbose=0)
+    
+    return accuracy
+
+# Probar diferentes activaciones
+activations = ['relu', 'sigmoid', 'tanh']
+results = {}
+
+print("Comparando funciones de activación:")
+print("-" * 40)
+
+for activation in activations:
+    accuracy = test_activation(activation)
+    results[activation] = accuracy
+    print(f"{activation.upper():>8}: {accuracy:.4f}")
+
+# Encontrar la mejor
+best_activation = max(results, key=results.get)
+print(f"\nMejor activación: {best_activation.upper()} ({results[best_activation]:.4f})")
+</code></pre>
+                    </div>
+                    
+                    <button onclick="toggleSolution('sol3')" class="bg-primary text-white px-4 py-2 rounded hover:bg-secondary transition-colors">
+                        Ver Explicación
+                    </button>
+                    
+                    <div id="sol3" class="hidden mt-4 bg-purple-50 dark:bg-purple-900/30 p-4 rounded-lg">
+                        <h4 class="font-semibold text-purple-800 dark:text-purple-200 mb-2">Resultados típicos esperados:</h4>
+                        <ul class="list-disc list-inside space-y-2 text-sm">
+                            <li><strong>ReLU (~97.5%):</strong> Mejor rendimiento, entrena más rápido, evita gradiente evanescente</li>
+                            <li><strong>Tanh (~96.8%):</strong> Bueno pero más lento, salida centrada en cero</li>
+                            <li><strong>Sigmoid (~95.2%):</strong> Más lento, sufre de gradiente evanescente en redes profundas</li>
+                        </ul>
+                        <p class="mt-3 text-sm"><strong>Conclusión:</strong> ReLU es generalmente la mejor opción para capas ocultas por su simplicidad y eficiencia.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Práctica -->
+        <section id="practica" class="mb-16">
+            <h2 class="text-3xl font-bold mb-8 text-primary">🎯 Casos Prácticos</h2>
+            
+            <div class="space-y-8">
+                <!-- Caso Práctico 1 -->
+                <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 shadow-lg">
+                    <h3 class="text-xl font-semibold mb-4 text-secondary">Caso 1: Sistema de Recomendación de Películas</h3>
+                    <p class="mb-4">Implementemos un sistema básico de recomendación usando embeddings y redes neuronales.</p>
+                    
+                    <div class="mb-4">
+                        <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-x-auto"><code>import tensorflow as tf
+from tensorflow import keras
+from tensorflow.keras import layers
+import pandas as pd
+import numpy as np
+
+# Simular datos de ratings de películas
+np.random.seed(42)
+n_users = 1000
+n_movies = 500
+n_ratings = 10000
+
+# Generar datos sintéticos
+user_ids = np.random.randint(0, n_users, n_ratings)
+movie_ids = np.random.randint(0, n_movies, n_ratings)
+ratings = np.random.choice([1, 2, 3, 4, 5], n_ratings, p=[0.1, 0.1, 0.2, 0.3, 0.3])
+
+# Crear DataFrame
+df = pd.DataFrame({
+    'user_id': user_ids,
+    'movie_id': movie_ids,
+    'rating': ratings
+})
+
+print(f"Dataset: {len(df)} ratings de {n_users} usuarios y {n_movies} películas")
+
+# Crear modelo de recomendación
+class MovieRecommender(keras.Model):
+    def __init__(self, n_users, n_movies, embedding_dim=50):
+        super().__init__()
+        self.n_users = n_users
+        self.n_movies = n_movies
+        self.embedding_dim = embedding_dim
+        
+        # Embeddings para usuarios y películas
+        self.user_embedding = layers.Embedding(n_users, embedding_dim)
+        self.movie_embedding = layers.Embedding(n_movies, embedding_dim)
+        
+        # Bias para usuarios y películas
+        self.user_bias = layers.Embedding(n_users, 1)
+        self.movie_bias = layers.Embedding(n_movies, 1)
+        
+        # Capas densas para procesamiento
+        self.dense1 = layers.Dense(64, activation='relu')
+        self.dense2 = layers.Dense(32, activation='relu')
+        self.output_layer = layers.Dense(1, activation='sigmoid')
+        
+    def call(self, inputs):
+        user_id, movie_id = inputs
+        
+        # Obtener embeddings
+        user_vec = self.user_embedding(user_id)
+        movie_vec = self.movie_embedding(movie_id)
+        
+        # Obtener bias
+        user_bias = self.user_bias(user_id)
+        movie_bias = self.movie_bias(movie_id)
+        
+        # Concatenar características
+        concat = layers.Concatenate()([user_vec, movie_vec])
+        
+        # Procesar con capas densas
+        x = self.dense1(concat)
+        x = self.dense2(x)
+        x = self.output_layer(x)
+        
+        # Agregar bias y escalar a rango de ratings (1-5)
+        x = x * 4 + 1  # Escalar de [0,1] a [1,5]
+        x = x + tf.squeeze(user_bias + movie_bias, axis=-1)
+        
+        return x
+
+# Crear y compilar modelo
+model = MovieRecommender(n_users, n_movies)
+model.compile(optimizer='adam', loss='mse', metrics=['mae'])
+
+# Preparar datos para entrenamiento
+user_input = df['user_id'].values
+movie_input = df['movie_id'].values
+ratings_target = df['rating'].values
+
+# Entrenar modelo
+history = model.fit([user_input, movie_input], ratings_target,
+                   batch_size=256, epochs=10, validation_split=0.2, verbose=1)
+
+# Función para hacer recomendaciones
+def recommend_movies(user_id, n_recommendations=5):
+    # Generar todos los pares usuario-película para este usuario
+    all_movies = np.arange(n_movies)
+    user_array = np.full(n_movies, user_id)
+    
+    # Predecir ratings
+    predictions = model.predict([user_array, all_movies], verbose=0)
+    
+    # Obtener top N recomendaciones
+    top_movies = np.argsort(predictions.flatten())[-n_recommendations:][::-1]
+    top_ratings = predictions.flatten()[top_movies]
+    
+    print(f"\nRecomendaciones para Usuario {user_id}:")
+    for i, (movie_id, rating) in enumerate(zip(top_movies, top_ratings)):
+        print(f"{i+1}. Película {movie_id}: Rating predicho {rating:.2f}")
+
+# Hacer recomendaciones para algunos usuarios
+for user_id in [0, 10, 50]:
+    recommend_movies(user_id)
+</code></pre>
+                    </div>
+                    
+                    <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-lg">
+                        <h4 class="font-semibold text-blue-800 dark:text-blue-200 mb-2">Conceptos clave del sistema:</h4>
+                        <ul class="list-disc list-inside space-y-1 text-sm">
+                            <li><strong>Embeddings:</strong> Representaciones densas de usuarios y películas</li>
+                            <li><strong>Collaborative Filtering:</strong> Basado en patrones de usuarios similares</li>
+                            <li><strong>Bias Terms:</strong> Capturan preferencias individuales</li>
+                            <li><strong>Deep Learning:</strong> Capas densas aprenden interacciones complejas</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Caso Práctico 2 -->
+                <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 shadow-lg">
+                    <h3 class="text-xl font-semibold mb-4 text-secondary">Caso 2: Predicción de Series Temporales - Precios de Acciones</h3>
+                    <p class="mb-4">Usemos una red LSTM para predecir precios de acciones basándose en datos históricos.</p>
+                    
+                    <div class="mb-4">
+                        <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-x-auto"><code>import tensorflow as tf
+from tensorflow import keras
+from tensorflow.keras import layers
+import numpy as np
+import pandas as pd
+from sklearn.preprocessing import MinMaxScaler
+
+# Generar datos sintéticos de precios de acciones
+np.random.seed(42)
+days = 1000
+dates = pd.date_range('2022-01-01', periods=days, freq='D')
+
+# Simular precio de acción con tendencia y ruido
+trend = np.linspace(100, 150, days)
+seasonal = 10 * np.sin(2 * np.pi * np.arange(days) / 365.25)
+noise = np.random.normal(0, 2, days)
+prices = trend + seasonal + noise
+
+# Crear DataFrame
+df = pd.DataFrame({'date': dates, 'price': prices})
+
+print(f"Datos generados: {len(df)} días de precios")
+print(f"Precio inicial: ${df['price'].iloc[0]:.2f}")
+print(f"Precio final: ${df['price'].iloc[-1]:.2f}")
+
+# Preparar datos para LSTM
+def create_sequences(data, sequence_length):
+    X, y = [], []
+    for i in range(len(data) - sequence_length):
+        X.append(data[i:(i + sequence_length)])
+        y.append(data[i + sequence_length])
+    return np.array(X), np.array(y)
+
+# Normalizar datos
+scaler = MinMaxScaler()
+scaled_prices = scaler.fit_transform(df[['price']])
+
+# Crear secuencias de entrenamiento
+sequence_length = 30  # Usar 30 días para predecir el siguiente
+X, y = create_sequences(scaled_prices.flatten(), sequence_length)
+
+# Dividir en entrenamiento y prueba
+split_index = int(0.8 * len(X))
+X_train, X_test = X[:split_index], X[split_index:]
+y_train, y_test = y[:split_index], y[split_index:]
+
+# Reshape para LSTM (samples, timesteps, features)
+X_train = X_train.reshape(X_train.shape[0], X_train.shape[1], 1)
+X_test = X_test.reshape(X_test.shape[0], X_test.shape[1], 1)
+
+# Crear modelo LSTM
+lstm_model = keras.Sequential([
+    layers.LSTM(50, return_sequences=True, input_shape=(sequence_length, 1)),
+    layers.Dropout(0.2),
+    layers.LSTM(50, return_sequences=False),
+    layers.Dropout(0.2),
+    layers.Dense(25),
+    layers.Dense(1)
+])
+
+# Compilar modelo
+lstm_model.compile(optimizer='adam', loss='mse', metrics=['mae'])
+
+# Entrenar modelo
+print("\nEntrenando modelo LSTM...")
+history = lstm_model.fit(X_train, y_train, batch_size=32, epochs=50,
+                        validation_data=(X_test, y_test), verbose=1)
+
+# Hacer predicciones
+train_predictions = lstm_model.predict(X_train)
+test_predictions = lstm_model.predict(X_test)
+
+# Desnormalizar predicciones
+train_predictions = scaler.inverse_transform(train_predictions)
+test_predictions = scaler.inverse_transform(test_predictions)
+y_train_actual = scaler.inverse_transform(y_train.reshape(-1, 1))
+y_test_actual = scaler.inverse_transform(y_test.reshape(-1, 1))
+
+# Calcular métricas
+train_mae = np.mean(np.abs(train_predictions - y_train_actual))
+test_mae = np.mean(np.abs(test_predictions - y_test_actual))
+
+print(f"\nResultados:")
+print(f"MAE Entrenamiento: ${train_mae:.2f}")
+print(f"MAE Prueba: ${test_mae:.2f}")
+
+# Función para predecir próximos días
+def predict_future(model, last_sequence, days_ahead=7):
+    predictions = []
+    current_sequence = last_sequence.copy()
+    
+    for _ in range(days_ahead):
+        # Predecir siguiente valor
+        next_pred = model.predict(current_sequence.reshape(1, sequence_length, 1), verbose=0)
+        predictions.append(next_pred[0, 0])
+        
+        # Actualizar secuencia (agregar predicción, quitar primer valor)
+        current_sequence = np.roll(current_sequence, -1)
+        current_sequence[-1] = next_pred[0, 0]
+    
+    return np.array(predictions)
+
+# Predecir próximos 7 días
+last_sequence = scaled_prices[-sequence_length:].flatten()
+future_predictions = predict_future(lstm_model, last_sequence, 7)
+future_predictions = scaler.inverse_transform(future_predictions.reshape(-1, 1))
+
+print(f"\nPredicciones próximos 7 días:")
+for i, pred in enumerate(future_predictions.flatten(), 1):
+    print(f"Día {i}: ${pred:.2f}")
+</code></pre>
+                    </div>
+                    
+                    <div class="bg-orange-50 dark:bg-orange-900/30 p-4 rounded-lg">
+                        <h4 class="font-semibold text-orange-800 dark:text-orange-200 mb-2">Características del modelo LSTM:</h4>
+                        <ul class="list-disc list-inside space-y-1 text-sm">
+                            <li><strong>Memoria a largo plazo:</strong> LSTM puede recordar patrones temporales complejos</li>
+                            <li><strong>Secuencias de entrada:</strong> Usa 30 días previos para predecir el siguiente</li>
+                            <li><strong>Normalización:</strong> MinMaxScaler mejora convergencia del modelo</li>
+                            <li><strong>Dropout:</strong> Previene sobreajuste en datos temporales</li>
+                            <li><strong>Predicción iterativa:</strong> Puede predecir múltiples pasos hacia el futuro</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Evaluación -->
+        <section id="evaluacion" class="mb-16">
+            <h2 class="text-3xl font-bold mb-8 text-primary">📝 Ejercicios para Estudiantes</h2>
+            
+            <div class="space-y-8">
+                <!-- Ejercicio Estudiante 1 -->
+                <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 shadow-lg">
+                    <h3 class="text-xl font-semibold mb-4 text-secondary">Ejercicio 1: Clasificador de Imágenes Personalizado</h3>
+                    <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-lg mb-4">
+                        <h4 class="font-semibold text-blue-800 dark:text-blue-200 mb-2">Problema:</h4>
+                        <p class="text-sm">Crea una CNN que clasifique imágenes del dataset CIFAR-10 (10 clases: avión, automóvil, pájaro, etc.). Tu modelo debe alcanzar al menos 70% de precisión.</p>
+                        <p class="text-sm mt-2"><strong>Requisitos:</strong></p>
+                        <ul class="list-disc list-inside text-sm ml-4">
+                            <li>Usar al menos 3 capas convolucionales</li>
+                            <li>Incluir BatchNormalization</li>
+                            <li>Usar data augmentation</li>
+                            <li>Implementar early stopping</li>
+                        </ul>
+                    </div>
+                    
+                    <button onclick="toggleSolution('student1')" class="bg-secondary text-white px-4 py-2 rounded hover:bg-primary transition-colors">
+                        Ver Solución
+                    </button>
+                    
+                    <div id="student1" class="hidden mt-4">
+                        <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-x-auto"><code>import tensorflow as tf
+from tensorflow import keras
+from tensorflow.keras import layers
+import numpy as np
+
+# Cargar CIFAR-10
+(x_train, y_train), (x_test, y_test) = keras.datasets.cifar10.load_data()
+
+# Normalizar datos
+x_train = x_train.astype('float32') / 255.0
+x_test = x_test.astype('float32') / 255.0
+
+# Convertir labels a categorical
+y_train = keras.utils.to_categorical(y_train, 10)
+y_test = keras.utils.to_categorical(y_test, 10)
+
+# Data Augmentation
+datagen = keras.preprocessing.image.ImageDataGenerator(
+    rotation_range=15,
+    width_shift_range=0.1,
+    height_shift_range=0.1,
+    horizontal_flip=True,
+    zoom_range=0.1
+)
+datagen.fit(x_train)
+
+# Crear modelo CNN avanzado
+model = keras.Sequential([
+    # Bloque 1
+    layers.Conv2D(32, (3, 3), activation='relu', input_shape=(32, 32, 3)),
+    layers.BatchNormalization(),
+    layers.Conv2D(32, (3, 3), activation='relu'),
+    layers.MaxPooling2D((2, 2)),
+    layers.Dropout(0.25),
+    
+    # Bloque 2
+    layers.Conv2D(64, (3, 3), activation='relu'),
+    layers.BatchNormalization(),
+    layers.Conv2D(64, (3, 3), activation='relu'),
+    layers.MaxPooling2D((2, 2)),
+    layers.Dropout(0.25),
+    
+    # Bloque 3
+    layers.Conv2D(128, (3, 3), activation='relu'),
+    layers.BatchNormalization(),
+    layers.Dropout(0.25),
+    
+    # Clasificador
+    layers.Flatten(),
+    layers.Dense(512, activation='relu'),
+    layers.BatchNormalization(),
+    layers.Dropout(0.5),
+    layers.Dense(10, activation='softmax')
+])
+
+# Compilar
+model.compile(optimizer='adam', loss='categorical_crossentropy', metrics=['accuracy'])
+
+# Callbacks
+callbacks = [
+    keras.callbacks.EarlyStopping(patience=5, restore_best_weights=True),
+    keras.callbacks.ReduceLROnPlateau(factor=0.2, patience=3)
+]
+
+# Entrenar con data augmentation
+history = model.fit(datagen.flow(x_train, y_train, batch_size=32),
+                   epochs=50, validation_data=(x_test, y_test),
+                   callbacks=callbacks, verbose=1)
+
+# Evaluar
+test_loss, test_accuracy = model.evaluate(x_test, y_test, verbose=0)
+print(f"Precisión final: {test_accuracy:.4f}")
+</code></pre>
+                        <div class="mt-4 bg-green-50 dark:bg-green-900/30 p-3 rounded">
+                            <strong>Elementos clave de la solución:</strong>
+                            <ul class="list-disc list-inside text-sm mt-2">
+                                <li>BatchNormalization acelera entrenamiento y mejora estabilidad</li>
+                                <li>Data augmentation aumenta variedad de datos de entrenamiento</li>
+                                <li>Early stopping previene sobreajuste</li>
+                                <li>ReduceLROnPlateau ajusta learning rate automáticamente</li>
+                                <li>Arquitectura profunda con bloques convolucionales</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ejercicio Estudiante 2 -->
+                <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 shadow-lg">
+                    <h3 class="text-xl font-semibold mb-4 text-secondary">Ejercicio 2: Análisis de Sentimientos con RNN</h3>
+                    <div class="bg-purple-50 dark:bg-purple-900/30 p-4 rounded-lg mb-4">
+                        <h4 class="font-semibold text-purple-800 dark:text-purple-200 mb-2">Problema:</h4>
+                        <p class="text-sm">Construye un clasificador de sentimientos que determine si una reseña de película es positiva o negativa usando el dataset IMDB.</p>
+                        <p class="text-sm mt-2"><strong>Requisitos:</strong></p>
+                        <ul class="list-disc list-inside text-sm ml-4">
+                            <li>Usar embeddings pre-entrenados o entrenar desde cero</li>
+                            <li>Implementar una capa LSTM o GRU</li>
+                            <li>Alcanzar al menos 85% de precisión</li>
+                            <li>Incluir regularización (dropout)</li>
+                        </ul>
+                    </div>
+                    
+                    <button onclick="toggleSolution('student2')" class="bg-secondary text-white px-4 py-2 rounded hover:bg-primary transition-colors">
+                        Ver Solución
+                    </button>
+                    
+                    <div id="student2" class="hidden mt-4">
+                        <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-x-auto"><code>import tensorflow as tf
+from tensorflow import keras
+from tensorflow.keras import layers
+import numpy as np
+
+# Cargar dataset IMDB
+max_features = 10000  # Vocabulario top 10k palabras
+maxlen = 200  # Longitud máxima de secuencia
+
+(x_train, y_train), (x_test, y_test) = keras.datasets.imdb.load_data(num_words=max_features)
+
+print(f"Muestras de entrenamiento: {len(x_train)}")
+print(f"Muestras de prueba: {len(x_test)}")
+
+# Padding de secuencias
+x_train = keras.preprocessing.sequence.pad_sequences(x_train, maxlen=maxlen)
+x_test = keras.preprocessing.sequence.pad_sequences(x_test, maxlen=maxlen)
+
+print(f"Forma después de padding: {x_train.shape}")
+
+# Crear modelo RNN para análisis de sentimientos
+model = keras.Sequential([
+    # Capa de embedding
+    layers.Embedding(max_features, 128, input_length=maxlen),
+    layers.Dropout(0.2),
+    
+    # Capas LSTM
+    layers.LSTM(64, dropout=0.2, recurrent_dropout=0.2, return_sequences=True),
+    layers.LSTM(32, dropout=0.2, recurrent_dropout=0.2),
+    
+    # Capas densas para clasificación
+    layers.Dense(32, activation='relu'),
+    layers.Dropout(0.3),
+    layers.Dense(1, activation='sigmoid')  # Clasificación binaria
+])
+
+# Compilar modelo
+model.compile(optimizer='adam', loss='binary_crossentropy', metrics=['accuracy'])
+
+model.summary()
+
+# Entrenar modelo
+callbacks = [
+    keras.callbacks.EarlyStopping(patience=3, restore_best_weights=True),
+    keras.callbacks.ReduceLROnPlateau(factor=0.5, patience=2)
+]
+
+history = model.fit(x_train, y_train, batch_size=32, epochs=15,
+                   validation_data=(x_test, y_test), callbacks=callbacks, verbose=1)
+
+# Evaluar modelo
+test_loss, test_accuracy = model.evaluate(x_test, y_test, verbose=0)
+print(f"Precisión en test: {test_accuracy:.4f}")
+
+# Función para predecir sentimiento de texto
+def predict_sentiment(text, word_index, model):
+    # Convertir texto a secuencia de índices
+    sequence = []
+    for word in text.lower().split():
+        if word in word_index and word_index[word] < max_features:
+            sequence.append(word_index[word])
+    
+    # Padding
+    sequence = keras.preprocessing.sequence.pad_sequences([sequence], maxlen=maxlen)
+    
+    # Predecir
+    prediction = model.predict(sequence)[0][0]
+    sentiment = "Positivo" if prediction > 0.5 else "Negativo"
+    confidence = prediction if prediction > 0.5 else 1 - prediction
+    
+    return sentiment, confidence
+
+# Obtener diccionario de palabras para testing
+word_index = keras.datasets.imdb.get_word_index()
+
+# Ejemplos de predicción
+test_reviews = [
+    "This movie was absolutely fantastic! Great acting and plot.",
+    "Terrible movie, waste of time. Poor acting and boring story.",
+    "The film was okay, nothing special but watchable."
+]
+
+print("\nEjemplos de predicción:")
+for review in test_reviews:
+    sentiment, confidence = predict_sentiment(review, word_index, model)
+    print(f"Reseña: {review}")
+    print(f"Sentimiento: {sentiment} (Confianza: {confidence:.3f})")
+    print("-" * 50)
+</code></pre>
+                        <div class="mt-4 bg-purple-50 dark:bg-purple-900/30 p-3 rounded">
+                            <strong>Conceptos aplicados:</strong>
+                            <ul class="list-disc list-inside text-sm mt-2">
+                                <li>Embeddings para representación densa de palabras</li>
+                                <li>Padding para secuencias de longitud variable</li>
+                                <li>LSTM con dropout recurrente para secuencias</li>
+                                <li>Clasificación binaria con sigmoid</li>
+                                <li>Preprocesamiento de texto a secuencias numéricas</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ejercicio Estudiante 3 -->
+                <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 shadow-lg">
+                    <h3 class="text-xl font-semibold mb-4 text-secondary">Ejercicio 3: Proyecto Final - Autoencoder para Detección de Anomalías</h3>
+                    <div class="bg-red-50 dark:bg-red-900/30 p-4 rounded-lg mb-4">
+                        <h4 class="font-semibold text-red-800 dark:text-red-200 mb-2">Proyecto Avanzado:</h4>
+                        <p class="text-sm">Implementa un autoencoder que aprenda a reconstruir imágenes normales y use el error de reconstrucción para detectar anomalías.</p>
+                        <p class="text-sm mt-2"><strong>Especificaciones:</strong></p>
+                        <ul class="list-disc list-inside text-sm ml-4">
+                            <li>Entrenar con una sola clase de MNIST (por ejemplo, solo dígitos "0")</li>
+                            <li>Arquitectura encoder-decoder simétrica</li>
+                            <li>Detectar dígitos anómalos (otros números) por alto error de reconstrucción</li>
+                            <li>Visualizar reconstrucciones y calcular umbral de detección</li>
+                        </ul>
+                    </div>
+                    
+                    <button onclick="toggleSolution('student3')" class="bg-secondary text-white px-4 py-2 rounded hover:bg-primary transition-colors">
+                        Ver Solución
+                    </button>
+                    
+                    <div id="student3" class="hidden mt-4">
+                        <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-x-auto"><code>import tensorflow as tf
+from tensorflow import keras
+from tensorflow.keras import layers
+import numpy as np
+
+# Cargar datos MNIST
+(x_train, y_train), (x_test, y_test) = keras.datasets.mnist.load_data()
+
+# Normalizar
+x_train = x_train.astype('float32') / 255.0
+x_test = x_test.astype('float32') / 255.0
+
+# Filtrar solo dígitos "0" para entrenamiento (datos normales)
+normal_digit = 0
+x_train_normal = x_train[y_train == normal_digit]
+x_test_normal = x_test[y_test == normal_digit]
+
+# Datos anómalos (todos los otros dígitos)
+x_test_anomaly = x_test[y_test != normal_digit]
+
+print(f"Datos normales entrenamiento: {len(x_train_normal)}")
+print(f"Datos normales test: {len(x_test_normal)}")
+print(f"Datos anómalos test: {len(x_test_anomaly)}")
+
+# Reshape para autoencoder
+x_train_normal = x_train_normal.reshape(-1, 28, 28, 1)
+x_test_normal = x_test_normal.reshape(-1, 28, 28, 1)
+x_test_anomaly = x_test_anomaly.reshape(-1, 28, 28, 1)
+
+# Crear autoencoder convolucional
+def create_autoencoder():
+    # Encoder
+    encoder_input = layers.Input(shape=(28, 28, 1))
+    
+    # Encoding path
+    x = layers.Conv2D(16, (3, 3), activation='relu', padding='same')(encoder_input)
+    x = layers.MaxPooling2D((2, 2), padding='same')(x)
+    x = layers.Conv2D(8, (3, 3), activation='relu', padding='same')(x)
+    x = layers.MaxPooling2D((2, 2), padding='same')(x)
+    x = layers.Conv2D(8, (3, 3), activation='relu', padding='same')(x)
+    encoded = layers.MaxPooling2D((2, 2), padding='same')(x)
+    
+    # Decoder
+    # Decoding path
+    x = layers.Conv2D(8, (3, 3), activation='relu', padding='same')(encoded)
+    x = layers.UpSampling2D((2, 2))(x)
+    x = layers.Conv2D(8, (3, 3), activation='relu', padding='same')(x)
+    x = layers.UpSampling2D((2, 2))(x)
+    x = layers.Conv2D(16, (3, 3), activation='relu', padding='same')(x)
+    x = layers.UpSampling2D((2, 2))(x)
+    decoded = layers.Conv2D(1, (3, 3), activation='sigmoid', padding='same')(x)
+    
+    # Crear modelo
+    autoencoder = keras.Model(encoder_input, decoded)
+    
+    return autoencoder
+
+# Crear y compilar autoencoder
+autoencoder = create_autoencoder()
+autoencoder.compile(optimizer='adam', loss='mse', metrics=['mae'])
+
+autoencoder.summary()
+
+# Entrenar autoencoder (solo con datos normales)
+history = autoencoder.fit(x_train_normal, x_train_normal,  # Input = Output para autoencoder
+                         epochs=20, batch_size=32,
+                         validation_data=(x_test_normal, x_test_normal), verbose=1)
+
+# Función para calcular error de reconstrucción
+def calculate_reconstruction_error(model, data):
+    reconstructed = model.predict(data, verbose=0)
+    mse = np.mean(np.square(data - reconstructed), axis=(1, 2, 3))
+    return mse
+
+# Calcular errores de reconstrucción
+normal_errors = calculate_reconstruction_error(autoencoder, x_test_normal)
+anomaly_errors = calculate_reconstruction_error(autoencoder, x_test_anomaly)
+
+print(f"Error promedio datos normales: {np.mean(normal_errors):.6f}")
+print(f"Error promedio datos anómalos: {np.mean(anomaly_errors):.6f}")
+
+# Determinar umbral (percentil 95 de datos normales)
+threshold = np.percentile(normal_errors, 95)
+print(f"Umbral de detección: {threshold:.6f}")
+
+# Evaluar detección de anomalías
+normal_predictions = normal_errors > threshold
+anomaly_predictions = anomaly_errors > threshold
+
+# Métricas
+true_positives = np.sum(anomaly_predictions)  # Anomalías detectadas correctamente
+false_positives = np.sum(normal_predictions)  # Normales clasificados como anomalías
+true_negatives = len(normal_predictions) - false_positives
+false_negatives = len(anomaly_predictions) - true_positives
+
+precision = true_positives / (true_positives + false_positives)
+recall = true_positives / (true_positives + false_negatives)
+f1_score = 2 * (precision * recall) / (precision + recall)
+
+print(f"\nMétricas de detección de anomalías:")
+print(f"Precision: {precision:.3f}")
+print(f"Recall: {recall:.3f}")
+print(f"F1-Score: {f1_score:.3f}")
+
+# Ejemplo de detección en tiempo real
+def detect_anomaly(image, model, threshold):
+    # Predecir reconstrucción
+    reconstructed = model.predict(image.reshape(1, 28, 28, 1), verbose=0)
+    
+    # Calcular error
+    error = np.mean(np.square(image - reconstructed.reshape(28, 28)))
+    
+    # Determinar si es anomalía
+    is_anomaly = error > threshold
+    
+    return is_anomaly, error
+
+# Probar con algunos ejemplos
+print(f"\nEjemplos de detección:")
+for i in range(3):
+    # Ejemplo normal
+    normal_sample = x_test_normal[i].reshape(28, 28)
+    is_anom, error = detect_anomaly(normal_sample, autoencoder, threshold)
+    print(f"Muestra normal {i}: Anomalía={is_anom}, Error={error:.6f}")
+    
+    # Ejemplo anómalo
+    anomaly_sample = x_test_anomaly[i].reshape(28, 28)
+    is_anom, error = detect_anomaly(anomaly_sample, autoencoder, threshold)
+    print(f"Muestra anómala {i}: Anomalía={is_anom}, Error={error:.6f}")
+</code></pre>
+                        <div class="mt-4 bg-red-50 dark:bg-red-900/30 p-3 rounded">
+                            <strong>Aplicaciones del autoencoder:</strong>
+                            <ul class="list-disc list-inside text-sm mt-2">
+                                <li>Detección de fraudes en transacciones financieras</li>
+                                <li>Identificación de defectos en producción industrial</li>
+                                <li>Detección de intrusos en seguridad de redes</li>
+                                <li>Análisis de comportamiento anómalo en IoT</li>
+                                <li>Control de calidad en imágenes médicas</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-16">
+        <div class="container mx-auto px-4 text-center">
+            <div class="mb-4">
+                <h3 class="text-lg font-semibold">INSTRUCTOR: GUNAR CASTRO IÑIGO - 2025</h3>
+            </div>
+            <div class="text-sm text-gray-300">
+                <p class="italic">"El código es poesía en movimiento, donde cada línea cuenta una historia de lógica y creatividad."</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Dark mode detection
+        try {
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                document.documentElement.classList.add('dark');
+            }
+            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(event) {
+                if (event.matches) {
+                    document.documentElement.classList.add('dark');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                }
+            });
+        } catch (e) {
+            console.log('Dark mode detection not supported');
+        }
+
+        // Toggle solution visibility
+        function toggleSolution(id) {
+            try {
+                var element = document.getElementById(id);
+                if (element) {
+                    if (element.classList.contains('hidden')) {
+                        element.classList.remove('hidden');
+                    } else {
+                        element.classList.add('hidden');
+                    }
+                }
+            } catch (e) {
+                console.log('Error toggling solution:', e);
+            }
+        }
+
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            try {
+                // Smooth scrolling for navigation
+                var links = document.querySelectorAll('a[href^="#"]');
+                for (var i = 0; i < links.length; i++) {
+                    links[i].addEventListener('click', function(e) {
+                        e.preventDefault();
+                        var targetId = this.getAttribute('href');
+                        var target = document.querySelector(targetId);
+                        if (target) {
+                            target.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'start'
+                            });
+                        }
+                    });
+                }
+
+                // Add progress indicator
+                window.addEventListener('scroll', function() {
+                    try {
+                        var winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+                        var height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                        var scrolled = (winScroll / height) * 100;
+                        
+                        var progressBar = document.getElementById('progress-bar');
+                        if (!progressBar) {
+                            progressBar = document.createElement('div');
+                            progressBar.id = 'progress-bar';
+                            progressBar.className = 'fixed top-0 left-0 w-0 h-1 z-50 transition-all duration-150';
+                            progressBar.style.backgroundColor = '#5D5CDE';
+                            document.body.appendChild(progressBar);
+                        }
+                        progressBar.style.width = scrolled + '%';
+                    } catch (e) {
+                        console.log('Error with progress bar:', e);
+                    }
+                });
+
+                // Add hover effects to code blocks
+                var codeBlocks = document.querySelectorAll('pre');
+                for (var i = 0; i < codeBlocks.length; i++) {
+                    codeBlocks[i].addEventListener('mouseenter', function() {
+                        this.style.transform = 'scale(1.02)';
+                        this.style.transition = 'transform 0.2s ease';
+                    });
+                    codeBlocks[i].addEventListener('mouseleave', function() {
+                        this.style.transform = 'scale(1)';
+                    });
+                }
+
+                // Card animations with fallback
+                if ('IntersectionObserver' in window) {
+                    var observerOptions = {
+                        threshold: 0.1,
+                        rootMargin: '0px 0px -50px 0px'
+                    };
+
+                    var observer = new IntersectionObserver(function(entries) {
+                        entries.forEach(function(entry) {
+                            if (entry.isIntersecting) {
+                                entry.target.style.opacity = '1';
+                                entry.target.style.transform = 'translateY(0)';
+                            }
+                        });
+                    }, observerOptions);
+
+                    var cards = document.querySelectorAll('.bg-gray-50');
+                    for (var i = 0; i < cards.length; i++) {
+                        cards[i].style.opacity = '0';
+                        cards[i].style.transform = 'translateY(20px)';
+                        cards[i].style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                        observer.observe(cards[i]);
+                    }
+                } else {
+                    // Fallback for browsers without IntersectionObserver
+                    var cards = document.querySelectorAll('.bg-gray-50');
+                    for (var i = 0; i < cards.length; i++) {
+                        cards[i].style.opacity = '1';
+                        cards[i].style.transform = 'translateY(0)';
+                    }
+                }
+            } catch (e) {
+                console.log('Error in DOMContentLoaded:', e);
+            }
+        });
+    </script>
+</body>
+</html>
